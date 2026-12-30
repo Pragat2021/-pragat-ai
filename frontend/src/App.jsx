@@ -1,7 +1,29 @@
+
 import { useState, useRef, useEffect } from "react";
 import "./App.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
+// Format basic Markdown returned by Gemini
+function formatMessage(text) {
+  const cleanText = text.replace(/\\([*_`])/g, "$1");
+
+  const parts = cleanText.split(/(\*\*.*?\*\*|\*.*?\*)/g);
+
+  return parts.map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+
+    if (part.startsWith("*") && part.endsWith("*")) {
+      return <em key={index}>{part.slice(1, -1)}</em>;
+    }
+
+    return part;
+  });
+}
 
 function App() {
   const [message, setMessage] = useState("");
@@ -35,7 +57,8 @@ function App() {
   // Start microphone listening
   const startListening = () => {
     const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
+      window.SpeechRecognition ||
+      window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
       alert("Speech recognition is not supported. Please use Chrome.");
@@ -88,7 +111,6 @@ function App() {
           listeningRef.current = false;
           setListening(false);
 
-          // Resume listening only when no response is being processed
           if (
             voiceModeRef.current &&
             !loadingRef.current &&
@@ -108,7 +130,7 @@ function App() {
     }
   };
 
-  // Prevent multiple microphone restart attempts
+  // Schedule microphone restart
   const scheduleListening = () => {
     if (restartTimerRef.current) {
       clearTimeout(restartTimerRef.current);
@@ -141,9 +163,7 @@ function App() {
 
     window.speechSynthesis.cancel();
 
-    if (recognitionRef.current) {
-      recognitionRef.current.abort();
-    }
+    recognitionRef.current?.abort();
 
     listeningRef.current = false;
     setListening(false);
@@ -151,6 +171,8 @@ function App() {
 
   // Start voice conversation
   const startConversation = () => {
+    if (voiceModeRef.current) return;
+
     voiceModeRef.current = true;
     setVoiceMode(true);
 
@@ -229,10 +251,13 @@ function App() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || `Server error: ${response.status}`);
+        throw new Error(
+          data.error || `Server error: ${response.status}`
+        );
       }
 
-      const reply = data.reply || "I could not generate a response.";
+      const reply =
+        data.reply || "I could not generate a response.";
 
       setMessages((previous) => [
         ...previous,
@@ -275,7 +300,7 @@ function App() {
     }
   };
 
-  // Handle text message submission
+  // Handle text submission
   const sendMessage = (event) => {
     event.preventDefault();
 
@@ -356,10 +381,17 @@ function App() {
         {/* Chat messages */}
         <section className="chat-area">
           {messages.map((item) => (
-            <div className={`message ${item.sender}-message`} key={item.id}>
-              <strong>{item.sender === "user" ? "You" : "PRAGAT AI"}</strong>
+            <div
+              className={`message ${item.sender}-message`}
+              key={item.id}
+            >
+              <strong>
+                {item.sender === "user" ? "You" : "PRAGAT AI"}
+              </strong>
 
-              <div>{item.text}</div>
+              <div style={{ whiteSpace: "pre-wrap" }}>
+                {formatMessage(item.text)}
+              </div>
             </div>
           ))}
 
@@ -381,7 +413,10 @@ function App() {
             disabled={loading}
           />
 
-          <button type="submit" disabled={loading || !message.trim()}>
+          <button
+            type="submit"
+            disabled={loading || !message.trim()}
+          >
             {loading ? "Sending..." : "Send"}
           </button>
         </form>
