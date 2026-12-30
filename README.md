@@ -1,6 +1,6 @@
 # AI Voice Assistant
 
-An AI-powered conversational voice assistant built with React, Node.js, Express, and Google Gemini.
+An AI-powered conversational voice assistant built with **React.js, Node.js, Express.js, and Google Gemini API**.
 
 **Talk to AI. Get intelligent responses. Experience natural conversations.**
 
@@ -13,39 +13,43 @@ An AI-powered conversational voice assistant built with React, Node.js, Express,
 
 ## Overview
 
-AI Voice Assistant is a full-stack web application designed to provide an interactive conversational experience through both text and voice.
+AI Voice Assistant is a full-stack web application that allows users to interact with an AI assistant through text and voice.
 
-The application integrates Google's Gemini AI with browser-based speech recognition and speech synthesis, allowing users to communicate with an AI assistant using natural language.
+Powered by Google's Gemini API, the application generates intelligent responses and provides browser-based voice interaction using speech recognition and speech synthesis.
 
-The project demonstrates practical implementation of frontend development, backend API integration, AI-powered applications, and cloud deployment.
+This project demonstrates practical experience in full-stack development, Generative AI integration, REST API development, and cloud deployment.
 
 ## Live Application
 
-**Try it here:** https://pragat-ai-1.onrender.com/
+**Live Demo:** https://pragat-ai-1.onrender.com/
 
-The application is deployed using Render.
+The application is deployed on Render.
 
 ## Key Features
 
 - **AI-Powered Conversations:** Generate intelligent responses using Google Gemini.
-- **Voice Interaction:** Speak to the assistant using browser-based speech recognition.
+- **Voice Interaction:** Communicate with the assistant using microphone input.
 - **Text-to-Speech:** Listen to AI-generated responses.
-- **Text Chat:** Communicate through a traditional chat interface.
-- **English and Hindi:** Language selection for voice interaction.
+- **Text Chat:** Send messages through an interactive chat interface.
+- **English and Hindi Support:** Language selection for voice interaction.
 - **Continuous Conversation:** Support for ongoing voice conversations.
-- **Responsive Interface:** Web-based interface designed for different screen sizes.
-- **Secure API Integration:** Gemini API credentials are stored on the backend rather than exposed in frontend code.
+- **Responsive Interface:** Web-based interface for different screen sizes.
+- **Backend API Integration:** Secure communication between frontend and AI backend.
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Category | Technologies |
 |---|---|
-| Frontend | React.js, Vite, CSS |
+| Frontend | React.js, Vite, JavaScript (ES6+) |
+| Styling | CSS3 |
 | Backend | Node.js, Express.js |
 | AI Integration | Google Gemini API |
+| Gemini SDK | @google/genai |
 | Voice Recognition | Web Speech API |
 | Speech Output | SpeechSynthesis API |
-| API Communication | REST API, Fetch |
+| API Communication | REST API, Fetch API |
+| Environment Variables | dotenv |
+| Cross-Origin Support | CORS |
 | Deployment | Render |
 | Version Control | Git, GitHub |
 
@@ -54,36 +58,39 @@ The application is deployed using Render.
 The application follows a frontend-backend architecture.
 
 ```text
-                 USER
-                   |
-                   v
-          React Frontend (Vite)
-                   |
-           Text / Voice Input
-                   |
-                   v
-          Express Backend API
-                   |
-                   v
-             Gemini API
-                   |
-           AI Generated Response
-                   |
-                   v
-          React Frontend
-                   |
-          Text / Voice Output
+                  USER
+                    |
+                    v
+           React Frontend (Vite)
+                    |
+             Text / Voice Input
+                    |
+                    v
+            Express Backend API
+                    |
+                    v
+             Google Gemini API
+                    |
+             AI Generated Response
+                    |
+                    v
+            React Frontend
+                    |
+             Text / Voice Output
+                    |
+                    v
+                   USER
 ```
 
-### How It Works
+### Application Workflow
 
-1. The user enters a message or speaks through the microphone.
-2. The frontend captures the input.
-3. The frontend sends the message to the Express backend.
-4. The backend communicates with Google's Gemini API.
-5. Gemini generates a response.
-6. The backend returns the response to the frontend.
-7. The application displays the response and can read it aloud using browser speech synthesis.
+1. User enters a message or speaks through the microphone.
+2. React frontend captures the user input.
+3. Frontend sends the message to the Express backend.
+4. Backend processes the request using Google Gemini API.
+5. Gemini generates an AI response.
+6. Backend sends the response to the frontend.
+7. Frontend displays the response and can read it aloud using browser speech synthesis.
 
 ## Project Structure
 
@@ -107,15 +114,16 @@ AI Voice Assistant/
 └── README.md
 ```
 
-*Note: This structure is illustrative. Your actual repository may contain additional files.*
+*Note: The structure above is illustrative. Actual files may vary.*
 
 ## Getting Started
 
-Follow these steps to run the project locally.
+Follow these steps to run the application locally.
 
 ### Prerequisites
 
-- Node.js and npm
+- Node.js
+- npm
 - Google Gemini API key
 - Modern browser such as Google Chrome or Microsoft Edge
 
@@ -126,7 +134,9 @@ git clone https://github.com/Pragat2021/-pragat-ai.git
 cd -pragat-ai
 ```
 
-### 2. Configure the Backend
+### 2. Backend Setup
+
+Navigate to the backend directory:
 
 ```bash
 cd backend
@@ -140,28 +150,28 @@ GEMINI_API_KEY=your_gemini_api_key
 PORT=5000
 ```
 
-Start the backend:
+Start the backend server:
 
 ```bash
 node server.js
 ```
 
-The backend should run at:
+The backend should be available at:
 
 ```text
 http://localhost:5000
 ```
 
-### 3. Configure the Frontend
+### 3. Frontend Setup
 
-Open a new terminal:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
 npm install
 ```
 
-Create a `.env` file inside the frontend directory:
+Create a `.env` file:
 
 ```env
 VITE_API_URL=http://localhost:5000
@@ -183,7 +193,7 @@ Open the local URL provided by Vite in your browser.
 
 Accepts a user message and forwards it to the AI backend.
 
-Example request:
+**Example Request:**
 
 ```json
 {
@@ -191,38 +201,40 @@ Example request:
 }
 ```
 
-The backend processes the request using the Gemini API and returns the generated response.
+The backend communicates with Google Gemini and returns the generated response.
 
 ## Security Considerations
 
-- API credentials are maintained in backend environment variables.
-- `.env` files should never be committed to GitHub.
-- Frontend requests communicate with the backend API.
-- Production deployments should use HTTPS and appropriate CORS restrictions.
-- API keys should be rotated immediately if exposed.
+- Gemini API credentials are stored in backend environment variables.
+- Never commit `.env` files or API keys to GitHub.
+- Keep API credentials out of frontend source code.
+- Use HTTPS for production communication.
+- Configure appropriate CORS restrictions.
+- Rotate API keys immediately if they become exposed.
 
 ## Future Improvements
 
-- Conversation history and persistent chat sessions.
+- Persistent conversation history.
 - User authentication and personalized settings.
-- More language support.
+- Additional language support.
 - Improved voice activity detection.
 - Streaming AI responses.
-- Better error handling and connection status.
+- Better error handling and connection monitoring.
 - Automated testing and CI/CD integration.
 
 ## What I Learned
 
-Building this project helped me gain practical experience with:
+Building this project provided practical experience in:
 
-- Developing a full-stack application using React and Node.js.
-- Integrating an external Generative AI API.
-- Building and consuming REST APIs.
-- Implementing browser-based voice recognition and speech synthesis.
+- Developing full-stack applications using React and Node.js.
+- Integrating Generative AI through Google Gemini API.
+- Creating and consuming REST APIs.
+- Implementing browser-based speech recognition.
+- Using speech synthesis for voice responses.
 - Managing environment variables and API credentials.
 - Using Git and GitHub for version control.
-- Deploying frontend and backend services on Render.
-- Debugging integration and deployment issues.
+- Deploying frontend and backend applications using Render.
+- Debugging application integration and deployment issues.
 
 ## Author
 
@@ -232,8 +244,9 @@ B.Tech — Computer Science and Engineering
 
 Interested in AI Engineering, Full-Stack Development, Cloud Technologies, and Cybersecurity.
 
-**GitHub:** https://github.com/Pragat2021
+- **GitHub:** https://github.com/Pragat2021
+- **Project:** AI Voice Assistant
 
 ---
 
-*This is an independent learning and portfolio project. It is actively developed and may receive new features and improvements.*
+*An independent learning and portfolio project focused on building practical Generative AI applications.*
